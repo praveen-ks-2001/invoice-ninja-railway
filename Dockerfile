@@ -10,8 +10,9 @@ RUN apt-get update \
     && rm -f /etc/nginx/sites-enabled/default
 
 # Replace nginx default site with the Laravel + Invoice Ninja config.
+# Server-scoped directives only — Debian's default nginx.conf already sets
+# http-level gzip / server_tokens, so duplicating them here crashes nginx.
 COPY nginx/laravel.conf.template /etc/nginx/templates/laravel.conf.template
-COPY nginx/invoiceninja.conf /etc/nginx/conf.d/invoiceninja.conf
 
 # Custom supervisord config bundles nginx with the existing
 # php-fpm + queue-worker + scheduler programs.
